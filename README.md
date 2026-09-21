@@ -4,13 +4,13 @@ Interfaz de usuario construida con **React 19** y **Vite**. Arquitectura basada 
 
 ---
 
-## 📋 Descripción
+## Descripción
 
 SPA (Single Page Application) que permite navegar, filtrar, crear, editar, votar y comentar enlaces. La navegación entre vistas se controla mediante estado de React, sin librerías de routing externas.
 
 ---
 
-## 🛠️ Tecnologías
+## Tecnologías
 
 | Herramienta | Versión | Uso |
 |---|---|---|
@@ -20,7 +20,7 @@ SPA (Single Page Application) que permite navegar, filtrar, crear, editar, votar
 
 ---
 
-## 📁 Estructura del proyecto
+## Estructura del proyecto
 
 ```
 frontend-react/
@@ -43,7 +43,7 @@ frontend-react/
 
 ---
 
-## ⚙️ Instalación y uso
+## Instalación y uso
 
 ### Requisito previo
 
@@ -81,7 +81,7 @@ npm run preview
 
 ---
 
-## 🧭 Arquitectura y flujo de navegación
+## Arquitectura y flujo de navegación
 
 La navegación se maneja con variables de estado en `App.jsx`. No hay React Router. Dependiendo del estado, `App` renderiza condicionalmente uno u otro componente.
 
@@ -104,7 +104,7 @@ App.jsx  (estado global)
 
 ---
 
-## 📌 Componentes
+## Componentes
 
 ### `App.jsx`
 
@@ -141,7 +141,7 @@ Pre-carga los datos actuales del enlace en `useEffect` al montar. Al enviar, lla
 
 ---
 
-## 🔌 Capa de API — `api.js`
+## Capa de API — `api.js`
 
 Todas las llamadas al backend están centralizadas en `src/api/api.js`. Cada función lanza (`throw`) el error en caso de fallo para que el componente consumidor pueda manejarlo.
 
@@ -162,8 +162,11 @@ La URL base está configurada directamente en `api.js`:
 http://localhost:3000
 ```
 
-Para apuntar a otro backend, actualizar las URLs en ese archivo.
+## Limitaciones
+
+La aplicación depende del backend
 
 ---
+## Autor
 
-*© Todos los derechos reservados — Victor Nunez*
+Victor Nunez
