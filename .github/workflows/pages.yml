@@ -23,6 +23,11 @@ jobs:
           node-version: '24'
           cache: npm
           cache-dependency-path: Frontend-React/package-lock.json
+      - name: Repair existing npm lockfile
+        run: |
+          cp package-lock.json "$RUNNER_TEMP/original-lock.json"
+          npm install --package-lock-only --ignore-scripts
+          node --input-type=commonjs -e 'const fs=require("node:fs");const before=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+"/original-lock.json"));const after=JSON.parse(fs.readFileSync("package-lock.json"));for(const key of new Set([...Object.keys(before.packages),...Object.keys(after.packages)])){if(JSON.stringify(before.packages[key])!==JSON.stringify(after.packages[key]))console.log("LOCK_PATCH:"+JSON.stringify([key,after.packages[key]??null]))}'
       - run: npm ci
       - run: npm run build -- --base /Frontend-React/
         env:
