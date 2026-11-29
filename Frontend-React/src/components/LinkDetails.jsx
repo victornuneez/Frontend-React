@@ -42,8 +42,8 @@ const LinkDetailsComponent = (props) => {
         setErrorMessage('');
         try {
             const updateComments = await addComment(linkID, commentText);
-            setLink({
-                ...link,
+            setLink(current => ({
+                ...current,
                 comments: updateComments.comments
             }));
             setCommentText(''); // El input esta conectado al estado, cuando el estado queda vacio el input se vacia tambien automaticamente.
