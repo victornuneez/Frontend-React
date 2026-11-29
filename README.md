@@ -48,7 +48,7 @@ frontend-react/
 
 ### Requisito previo
 
-Tener el **backend corriendo** en `http://localhost:3000`. Ver el [README de API-REST](https://github.com/victornuneez/API-REST) para instrucciones. Usar Node.js 20.19+ o 22.12+ (preferentemente una versión LTS compatible con Vite 8).
+Tener el **backend corriendo** en `http://localhost:3000`. Ver el [README de API-REST](https://github.com/victornuneez/API-REST) para instrucciones. Usar Node.js 20.19+ o 22.12+ en una rama compatible (preferentemente una versión LTS compatible con Vite 8).
 
 ### 1. Clonar el repositorio e instalar dependencias
 
@@ -138,7 +138,7 @@ Formulario controlado con `useState` para cada campo. Al enviar, llama a `create
 
 ### `UpdateLink.jsx`
 
-Pre-carga los datos actuales del enlace en `useEffect` al montar. Al enviar, llama a `updateLink()` y notifica al padre con `onLinkUpdateSuccess(linkUpdate)` para actualizar la lista sin re-fetchear todo.
+Pre-carga los datos actuales del enlace en `useEffect` al montar. Al enviar, llama a `updateLink()` y notifica al padre con `onLinkUpdateSuccess(linkUpdate)` para recargar la lista respetando el filtro seleccionado.
 
 ---
 
