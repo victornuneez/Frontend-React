@@ -1,177 +1,193 @@
-# Frontend React
+# Frontend-React | Organizador de enlaces
 
-Interfaz de usuario construida con **React 19** y **Vite**. Arquitectura basada en componentes reutilizables con gestión de estado centralizada en `App.jsx`. La misma app que Vanilla JS, pero con componentes, estado declarativo y toda la potencia del ecosistema React.
+Aplicación web de una sola página (SPA) desarrollada con React, JSX, Vite y CSS puro. Permite organizar recursos de aprendizaje por etiquetas, consultar sus detalles, crear y editar enlaces, votar, comentar y eliminar recursos.
 
----
+Proyecto académico orientado a practicar componentes reutilizables, renderizado declarativo, gestión de estado con hooks e integración con una API REST.
 
-## Descripción
+## Funcionalidades
 
-SPA (Single Page Application) que permite navegar, filtrar, crear, editar, votar y comentar enlaces. La navegación entre vistas se controla mediante estado de React, sin librerías de routing externas.
-
----
+- Listar enlaces y filtrarlos por categoría.
+- Consultar descripción, URL, etiqueta, votos y comentarios.
+- Crear enlaces y editar sus datos existentes.
+- Votar, comentar y eliminar recursos.
+- Navegar entre vistas sin recargar la página.
+- Mostrar estados de carga, errores y resultados vacíos.
 
 ## Tecnologías
 
-| Herramienta | Versión | Uso |
-|---|---|---|
-| React | 19.2.6 | UI declarativa con componentes |
-| Vite | 8.0.12 | Bundler y servidor de desarrollo |
-| ESLint | 10.3.0 | Linting de código |
+| Tecnología | Responsabilidad |
+| --- | --- |
+| React 19 | Componentes y renderizado declarativo |
+| JSX | Descripción de la interfaz |
+| Vite 8 | Servidor de desarrollo y compilación |
+| useState y useEffect | Estado y sincronización con la API |
+| Fetch API | Peticiones HTTP |
+| CSS3 | Estilos propios y diseño adaptable |
+| ESLint | Análisis estático del código |
 
----
+## Arquitectura
+
+```mermaid
+flowchart TD
+    U[Usuario] --> A[Componentes React]
+    A --> S[Estado compartido en App.jsx]
+    S --> F[Capa API: Fetch]
+    A --> F
+    F -->|HTTP y JSON| B[API-REST: Node.js y Express]
+    B --> D[(MongoDB)]
+```
+
+La aplicación consume el repositorio [API-REST](https://github.com/victornuneez/API-REST). La versión [Frontend-VanillaJS](https://github.com/victornuneez/Frontend-VanillaJS) utiliza el mismo backend y permite comparar dos formas de construir la misma interfaz.
 
 ## Estructura del proyecto
 
+```text
+Frontend-React/
+├── README.md
+└── Frontend-React/
+    ├── index.html
+    ├── vite.config.js
+    ├── eslint.config.js
+    ├── package.json
+    ├── package-lock.json
+    └── src/
+        ├── main.jsx
+        ├── App.jsx
+        ├── styles.css
+        ├── api/
+        │   └── api.js
+        └── components/
+            ├── TagsFilter.jsx
+            ├── LinksList.jsx
+            ├── LinkDetails.jsx
+            ├── CreateLink.jsx
+            └── UpdateLink.jsx
 ```
-frontend-react/
-├── index.html
-├── vite.config.js
-├── eslint.config.js
-├── package.json
-└── src/
-    ├── main.jsx               # Punto de entrada, monta App en el DOM
-    ├── styles.css             # Estilos adaptables con paleta React
-    ├── App.jsx                # Componente raíz, estado global y navegación
-    ├── api/
-    │   └── api.js             # Todas las llamadas al backend
-    └── components/
-        ├── TagsFilter.jsx     # Botones de filtro por etiqueta
-        ├── LinksList.jsx      # Lista de enlaces
-        ├── LinkDetails.jsx    # Detalle, votos y comentarios
-        ├── CreateLink.jsx     # Formulario de creación
-        └── UpdateLink.jsx     # Formulario de edición
+
+## Componentes y responsabilidades
+
+| Archivo | Responsabilidad |
+| --- | --- |
+| main.jsx | Monta la aplicación mediante createRoot e importa los estilos. |
+| App.jsx | Coordina las vistas, filtros, enlaces, etiquetas y operaciones compartidas. |
+| TagsFilter.jsx | Muestra las etiquetas y permite seleccionar un filtro. |
+| LinksList.jsx | Presenta las tarjetas, el estado vacío y el botón de creación. |
+| LinkDetails.jsx | Consulta los detalles y gestiona votos, comentarios, edición y eliminación. |
+| CreateLink.jsx | Formulario controlado para crear recursos. |
+| UpdateLink.jsx | Carga los datos existentes y permite editarlos. |
+| api.js | Centraliza las peticiones Fetch y propaga los errores HTTP. |
+
+## Estado y flujo de navegación
+
+App.jsx utiliza useState para controlar la navegación y los datos compartidos, sin React Router. Los componentes reciben información y callbacks mediante props.
+
+| Estado | Responsabilidad |
+| --- | --- |
+| tags | Etiquetas disponibles |
+| selectedTag | Filtro seleccionado; inicialmente Todos |
+| links | Enlaces correspondientes al filtro |
+| revision | Solicita una recarga de etiquetas y enlaces después de crear o editar |
+| loading | Indica que se están consultando enlaces |
+| loadError y tagError | Almacenan errores de carga |
+| seeMoreID | Identificador del enlace en la vista de detalle |
+| updateLinkID | Identificador del enlace en edición |
+| createLinkForm | Indica si se muestra el formulario de creación |
+
+```mermaid
+flowchart TD
+    L[Listado y filtros] --> D[Detalle del enlace]
+    L --> C[Crear enlace]
+    D --> E[Editar enlace]
+    D -->|Volver o eliminar| L
+    C -->|Guardar o volver| L
+    E -->|Guardar o volver| L
 ```
 
----
+Los efectos de App.jsx consultan las etiquetas y enlaces cuando cambian las dependencias correspondientes. Al crear o editar, se incrementa revision para recargar los datos manteniendo el filtro seleccionado. La limpieza de los efectos evita aplicar respuestas de consultas que ya no están activas.
 
-## Instalación y uso
+Los votos y comentarios se actualizan en el estado local del detalle; los formularios utilizan inputs controlados.
 
-### Requisito previo
+## Integración con la API
 
-Tener el **backend corriendo** en `http://localhost:3000`. Ver el [README de API-REST](https://github.com/victornuneez/API-REST) para instrucciones. Usar Node.js 20.19+ o 22.12+ en una rama compatible (preferentemente una versión LTS compatible con Vite 8).
+Las llamadas están centralizadas en src/api/api.js, con URL del backend http://localhost:3000.
 
-### 1. Clonar el repositorio e instalar dependencias
+| Función | Método | Endpoint |
+| --- | --- | --- |
+| getTags() | GET | /app/tags |
+| getLinks(id) | GET | /app/links o /app/links?id=<tagId> |
+| getLinksDetails(id) | GET | /app/details/:id |
+| createLink(title, url, description, tag) | POST | /api/create |
+| updateLink(id, title, url, description) | PUT | /api/update/:id |
+| deleteLink(id) | DELETE | /api/delete/:id |
+| addComment(id, text) | PATCH | /api/comment/:id |
+| addVote(id) | PATCH | /api/vote/:id |
+
+Las operaciones con cuerpo envían JSON. Las funciones comprueban response.ok y relanzan los errores para que los componentes puedan manejarlos. Si cambia el puerto o dominio del backend, es necesario ajustar las URL en api.js.
+
+## Interfaz
+
+Diseño minimalista y adaptable mediante CSS puro, sin librerías externas de estilos.
+
+| Color | Código | Uso |
+| --- | --- | --- |
+| Celeste React | #61DAFB | Botones principales, filtros seleccionados y tarjetas |
+| Gris oscuro | #20232A | Encabezado |
+| Fondo claro | #F3F7FA | Fondo general |
+| Celeste oscuro | #09617B | Enlaces |
+
+La interfaz utiliza CSS Grid para las tarjetas, Flexbox para organizar controles, formularios con foco visible y ajustes para pantallas pequeñas.
+
+## Instalación y ejecución local
+
+### 1. Requisitos
+
+- Node.js 24 recomendado, npm y Git.
+- Backend [API-REST](https://github.com/victornuneez/API-REST) ejecutándose en el puerto 3000 con MongoDB disponible.
+
+### 2. Clonar e instalar
 
 ```bash
 git clone https://github.com/victornuneez/Frontend-React.git
 cd Frontend-React/Frontend-React
-npm install
+npm ci
 ```
 
-### 2. Iniciar el servidor de desarrollo
+### 3. Ejecutar
 
 ```bash
 npm run dev
 ```
 
-La app quedará disponible en `http://localhost:5173` (por defecto de Vite).
+Abrir http://localhost:5173 o la dirección indicada por Vite.
 
-### 3. Build para producción
+### 4. Compilación y análisis estático
 
 ```bash
 npm run build
-```
-
-Genera la carpeta `dist/` con los archivos estáticos listos para desplegar.
-
-### 4. Preview del build
-
-```bash
 npm run preview
 ```
 
----
+El build genera dist/ y preview permite servir el resultado localmente. Para revisar el código con ESLint:
 
-## Arquitectura y flujo de navegación
-
-La navegación se maneja con variables de estado en `App.jsx`. No hay React Router. Dependiendo del estado, `App` renderiza condicionalmente uno u otro componente.
-
-```
-App.jsx  (estado global)
-│
-├── createLinkForm === true
-│     └── <CreateLinkComponent />
-│
-├── seeMoreID !== null
-│     └── <LinkDetailsComponent linkID={seeMoreID} />
-│
-├── updateLinkID !== null
-│     └── <UpdateLinkComponent linkId={updateLinkID} />
-│
-└── (default)
-      ├── <TagsFilterComponent tags={tags} />
-      └── <LinksListComponent links={links} />
+```bash
+npm run lint
 ```
 
----
+## Comprobaciones manuales
 
-## Componentes
+Con el backend activo:
 
-### `App.jsx`
+1. Crear un enlace y verificar que aparezca en el listado.
+2. Filtrar por su etiqueta y comprobar la selección.
+3. Consultar el detalle, votar y agregar un comentario.
+4. Editar el enlace y comprobar que se conservan los filtros.
+5. Eliminar el recurso de prueba.
+6. Detener el backend y comprobar que se muestran avisos de carga fallida.
 
-Componente raíz que centraliza todo el estado de la aplicación:
+## Alcance y limitaciones
 
-| Estado | Tipo | Descripción |
-|---|---|---|
-| `tags` | Array | Etiquetas disponibles |
-| `selectedTag` | String | Etiqueta activa para filtrar |
-| `links` | Array | Enlaces mostrados en la lista |
-| `seeMoreID` | String / null | ID del enlace en vista detalle |
-| `updateLinkID` | String / null | ID del enlace en edición |
-| `createLinkForm` | Boolean | Muestra/oculta formulario de creación |
+Proyecto académico de ejecución local. Depende de API-REST y MongoDB, no incorpora autenticación ni un router externo. No incluye una suite de pruebas automatizadas ni se ha verificado un despliegue de producción.
 
-### `TagsFilter.jsx`
-
-Recibe el array de etiquetas y una función `filter`. Renderiza un botón por etiqueta más el botón "Todos". Al hacer click llama a `filter(tag._id)`.
-
-### `LinksList.jsx`
-
-Recibe el array de enlaces y las funciones `seeMore` y `onCreate`. Renderiza una tarjeta por enlace con el botón "Ver más" y un botón global para crear un nuevo enlace.
-
-### `LinkDetails.jsx`
-
-Recibe `linkID` como prop, obtiene los datos del backend con `useEffect` y muestra el detalle completo. Maneja votos y comentarios localmente actualizando el estado con spread operator para evitar re-fetches innecesarios.
-
-### `CreateLink.jsx`
-
-Formulario controlado con `useState` para cada campo. Al enviar, llama a `createLink()` de la API y pasa el nuevo enlace al padre mediante `onCreateLink(newLink)`.
-
-### `UpdateLink.jsx`
-
-Pre-carga los datos actuales del enlace en `useEffect` al montar. Al enviar, llama a `updateLink()` y notifica al padre con `onLinkUpdateSuccess(linkUpdate)` para recargar la lista respetando el filtro seleccionado.
-
----
-
-## Capa de API — `api.js`
-
-Todas las llamadas al backend están centralizadas en `src/api/api.js`. Cada función lanza (`throw`) el error en caso de fallo para que el componente consumidor pueda manejarlo.
-
-| Función | Método | Endpoint |
-|---|---|---|
-| `getTags()` | GET | `/app/tags` |
-| `getLinks(id)` | GET | `/app/links[?id=]` |
-| `getLinksDetails(id)` | GET | `/app/details/:id` |
-| `createLink(...)` | POST | `/api/create` |
-| `updateLink(...)` | PUT | `/api/update/:id` |
-| `deleteLink(id)` | DELETE | `/api/delete/:id` |
-| `addComment(id, text)` | PATCH | `/api/comment/:id` |
-| `addVote(id)` | PATCH | `/api/vote/:id` |
-
-La URL base está configurada directamente en `api.js`:
-
-```js
-http://localhost:3000
-```
-
-## Interfaz
-
-CSS propio sin librerías de estilos: tarjetas, formularios, filtros y estados de carga/error adaptables a pantallas pequeñas. Paleta React: celeste `#61DAFB`, encabezado oscuro y fondo claro.
-
-## Limitaciones
-
-La aplicación depende del backend API-REST y de una instancia de MongoDB accesible. Proyecto académico de ejecución local.
-
----
 ## Autor
 
-Victor Nunez
+Victor Nuñez
