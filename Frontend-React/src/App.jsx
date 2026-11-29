@@ -14,6 +14,7 @@ const App = () => {
   const [links, setLinks] = useState([]);
   const [revision, setRevision] = useState(0);
   const [loadError, setLoadError] = useState("");
+  const [tagError, setTagError] = useState("");
   const [loading, setLoading] = useState(true); // variable de estado de los enlaces.
   
   const [seeMoreID, setSeeMoreID] = useState(null) // variable de estado que guarda el id del enlace que queremos ver a detalle.
@@ -24,12 +25,13 @@ const App = () => {
   useEffect(() => {
     let active = true;
     const loadTags = async () => {
+      if (active) setTagError("");
       try {
         const data = await getTags();
         if (active) setTags(data);
       
       } catch (error) {
-        if (active) setLoadError("No se pudieron cargar las etiquetas. Comprobá la conexión con la API.");
+        if (active) setTagError("No se pudieron cargar las etiquetas. Comprobá la conexión con la API.");
       }
     }
 
@@ -98,7 +100,7 @@ const App = () => {
     setUpdateLinkID(id);
   }
 
-  // Esta funcion sirve para actualizar un enlace dentro del estado sin volver a pedir todos los datos al backend.
+  // Actualiza la lista desde el backend respetando el filtro seleccionado.
   const handleUpdateLink = () => {
     setUpdateLinkID(null);
     setRevision(current => current + 1);
@@ -109,7 +111,7 @@ const App = () => {
     setCreateLinkForm(true);
   };
 
-  // Funcion para agregar el nuevo enlace al array de enlaces.(copia el valor del array anterior junto con el nuevo enlace)
+  // Recarga los enlaces y etiquetas al crear un recurso.
   const handleCreateLink = () => {
     setRevision(current => current + 1);
     setCreateLinkForm(false);
@@ -158,6 +160,7 @@ const App = () => {
         tags={tags} 
         filter={handleFilter} selectedTag={selectedTag}/>
 
+        {tagError && <p className="error-message" role="alert">{tagError}</p>}
         {loadError && <p className="error-message" role="alert">{loadError}</p>}
         {loading && <p className="status-message" role="status">Cargando enlaces...</p>}
         <LinksListComponent  
