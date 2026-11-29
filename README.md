@@ -109,7 +109,7 @@ Los votos y comentarios se actualizan en el estado local del detalle; los formul
 
 ## Integración con la API
 
-Las llamadas están centralizadas en src/api/api.js, con URL del backend http://localhost:3000.
+Las llamadas están centralizadas en src/api/api.js, con URL configurable mediante VITE_API_URL (por defecto http://localhost:3000).
 
 | Función | Método | Endpoint |
 | --- | --- | --- |
@@ -122,7 +122,7 @@ Las llamadas están centralizadas en src/api/api.js, con URL del backend http://
 | addComment(id, text) | PATCH | /api/comment/:id |
 | addVote(id) | PATCH | /api/vote/:id |
 
-Las operaciones con cuerpo envían JSON. Las funciones comprueban response.ok y relanzan los errores para que los componentes puedan manejarlos. Si cambia el puerto o dominio del backend, es necesario ajustar las URL en api.js.
+Las operaciones con cuerpo envían JSON. Las funciones comprueban response.ok y relanzan los errores para que los componentes puedan manejarlos. Si cambia el puerto o dominio, configurar VITE_API_URL antes de compilar.
 
 ## Interfaz
 
@@ -186,7 +186,15 @@ Con el backend activo:
 
 ## Alcance y limitaciones
 
-Proyecto académico de ejecución local. Depende de API-REST y MongoDB, no incorpora autenticación ni un router externo. No incluye una suite de pruebas automatizadas ni se ha verificado un despliegue de producción.
+Proyecto académico con ejecución local y configuración de publicación web. Depende de API-REST y MongoDB, no incorpora autenticación ni un router externo. No incluye una suite de pruebas automatizadas ni se ha verificado un despliegue de producción.
+
+## GitHub Pages
+
+URL prevista: https://victornuneez.github.io/Frontend-React/ (disponible tras un despliegue exitoso).
+
+El workflow `.github/workflows/pages.yml` instala Node.js 24, ejecuta `npm ci` y compila Vite con `--base /Frontend-React/` y `VITE_API_URL=https://linkvault-api-v1ok.onrender.com`. La compilación se comprueba en pull requests; la publicación se realiza desde main. Activar GitHub Actions en Settings > Pages antes de integrar el cambio.
+
+La versión pública usa la misma API y base de datos de demostración que Frontend-VanillaJS. Los datos son compartidos; no introducir información personal. El servidor gratuito puede entrar en reposo y tardar alrededor de un minuto al iniciar. Las pruebas manuales siguen siendo necesarias.
 
 ## Autor
 
