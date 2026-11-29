@@ -1,6 +1,9 @@
+// URL configurable al compilar; conserva el backend local durante el desarrollo.
+const API_URL = (import.meta.env.VITE_API_URL || 'http://localhost:3000').replace(/\/$/, '');
+
 const getTags = async () => {
     try {
-        const response = await fetch('http://localhost:3000/app/tags');
+        const response = await fetch(`${API_URL}/app/tags`);
         if(!response.ok) throw new Error('Error al obtener las etiquetas');
         
         const data = await response.json();
@@ -17,9 +20,9 @@ const getLinks = async (id = 'Todos') => {
         let response;
 
         if(id !== 'Todos') {
-            response = await fetch(`http://localhost:3000/app/links?id=${id}`);
+            response = await fetch(`${API_URL}/app/links?id=${id}`);
         } else { 
-            response = await fetch(`http://localhost:3000/app/links`);
+            response = await fetch(`${API_URL}/app/links`);
         }
 
         if(!response.ok) throw new Error('Error al obtener los links');
@@ -35,7 +38,7 @@ const getLinks = async (id = 'Todos') => {
 
 const getLinksDetails = async (id) => {
     try {
-        const response = await fetch(`http://localhost:3000/app/details/${id}`);
+        const response = await fetch(`${API_URL}/app/details/${id}`);
         if(!response.ok) throw new Error('Hubo un error al obtener los detalles del enlace');
         
         const data = await response.json();
@@ -49,7 +52,7 @@ const getLinksDetails = async (id) => {
 
 const deleteLink = async (id) => {
     try {
-        const response = await fetch(`http://localhost:3000/api/delete/${id}`, {
+        const response = await fetch(`${API_URL}/api/delete/${id}`, {
             method: 'DELETE'
         });
 
@@ -66,7 +69,7 @@ const deleteLink = async (id) => {
 
 const updateLink = async (id, title, url, description) => {
     try {
-        const response = await fetch(`http://localhost:3000/api/update/${id}`, {
+        const response = await fetch(`${API_URL}/api/update/${id}`, {
             method: 'PUT', 
             headers : {
                 'Content-Type' : 'application/json'
@@ -87,7 +90,7 @@ const updateLink = async (id, title, url, description) => {
 
 const addComment = async (id, text) => {
     try {
-        const response = await fetch(`http://localhost:3000/api/comment/${id}`, {
+        const response = await fetch(`${API_URL}/api/comment/${id}`, {
             method : 'PATCH',
             headers: {
                 'Content-Type' : 'application/json'
@@ -108,7 +111,7 @@ const addComment = async (id, text) => {
 
 const addVote = async (id) => {
     try {
-        const response = await fetch(`http://localhost:3000/api/vote/${id}`, {
+        const response = await fetch(`${API_URL}/api/vote/${id}`, {
             method : 'PATCH'
         });
         if(!response.ok) throw new Error('Hubo un problema al intentar votar el enlace');
@@ -124,7 +127,7 @@ const addVote = async (id) => {
 
 const createLink = async (title, url, description, tag) => {
     try {
-        const response = await fetch(`http://localhost:3000/api/create`, { 
+        const response = await fetch(`${API_URL}/api/create`, { 
             method: 'POST',
             headers : {
                 'Content-Type' : 'application/json'
