@@ -30,6 +30,7 @@ frontend-react/
 ├── package.json
 └── src/
     ├── main.jsx               # Punto de entrada, monta App en el DOM
+    ├── styles.css             # Estilos adaptables con paleta React
     ├── App.jsx                # Componente raíz, estado global y navegación
     ├── api/
     │   └── api.js             # Todas las llamadas al backend
@@ -47,13 +48,13 @@ frontend-react/
 
 ### Requisito previo
 
-Tener el **backend corriendo** en `http://localhost:3000`. Ver el README del backend para instrucciones.
+Tener el **backend corriendo** en `http://localhost:3000`. Ver el [README de API-REST](https://github.com/victornuneez/API-REST) para instrucciones. Usar Node.js 20.19+ o 22.12+ en una rama compatible (preferentemente una versión LTS compatible con Vite 8).
 
 ### 1. Clonar el repositorio e instalar dependencias
 
 ```bash
-git clone <url-del-repo>
-cd frontend-react
+git clone https://github.com/victornuneez/Frontend-React.git
+cd Frontend-React/Frontend-React
 npm install
 ```
 
@@ -137,7 +138,7 @@ Formulario controlado con `useState` para cada campo. Al enviar, llama a `create
 
 ### `UpdateLink.jsx`
 
-Pre-carga los datos actuales del enlace en `useEffect` al montar. Al enviar, llama a `updateLink()` y notifica al padre con `onLinkUpdateSuccess(linkUpdate)` para actualizar la lista sin re-fetchear todo.
+Pre-carga los datos actuales del enlace en `useEffect` al montar. Al enviar, llama a `updateLink()` y notifica al padre con `onLinkUpdateSuccess(linkUpdate)` para recargar la lista respetando el filtro seleccionado.
 
 ---
 
@@ -162,9 +163,13 @@ La URL base está configurada directamente en `api.js`:
 http://localhost:3000
 ```
 
+## Interfaz
+
+CSS propio sin librerías de estilos: tarjetas, formularios, filtros y estados de carga/error adaptables a pantallas pequeñas. Paleta React: celeste `#61DAFB`, encabezado oscuro y fondo claro.
+
 ## Limitaciones
 
-La aplicación depende del backend
+La aplicación depende del backend API-REST y de una instancia de MongoDB accesible. Proyecto académico de ejecución local.
 
 ---
 ## Autor

@@ -1,31 +1,25 @@
-
-// Creamos el componente de la lsita de resultado de enlaces por filtros
+// Creamos el componente de la lista de resultados de enlaces por filtros
 const LinksListComponent = (props) => {
-    const { links, seeMore, onCreate } = props;
-    
-    if(links.length === 0) {
-        return (
-            <p>No hay resultados</p>
-        )
-    
-    } else {
-        return (
-            <div className="results-list-container">
-                    {links.map(link => (
-                <div key={link._id} className="link-card">
-                        <h3>{link.title}</h3>
-                        <p>Descripcion: {link.description}</p>
-                        <button className="tag-button" onClick={() => seeMore(link._id)}>Ver mas</button>
-                </div>
-                    ))}
-                <br></br>
-                <div>
-                    <h2>Agrega un nuevo enlace</h2>
-                    <button onClick={onCreate}>Crear Enlace</button>
-                </div>
+    const { links, seeMore, onCreate, showEmpty = true } = props;
+
+    return (
+        <section className="results-list-container">
+            <div className="section-heading">
+                <h2>Mis enlaces</h2>
+                <button className="primary-button" onClick={onCreate}>+ Crear enlace</button>
             </div>
-        );
-    }
-}
+            {showEmpty && links.length === 0 && <p className="status-message">No hay enlaces en esta categoría.</p>}
+            <div className="links-grid">
+                {links.map(link => (
+                    <article key={link._id} className="link-card">
+                        <h3>{link.title}</h3>
+                        <p>{link.description}</p>
+                        <button onClick={() => seeMore(link._id)}>Ver más</button>
+                    </article>
+                ))}
+            </div>
+        </section>
+    );
+};
 
 export default LinksListComponent;
