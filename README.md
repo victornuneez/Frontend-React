@@ -1,5 +1,9 @@
 # Frontend-React | Organizador de enlaces
 
+**[▶ Probar demo web](https://victornuneez.github.io/Frontend-React/)** · [Ver backend de la API](https://github.com/victornuneez/API-REST)
+
+> Demo apta para abrir desde el navegador del celular. Comparte datos de prueba con la versión VanillaJS; la API alojada en Render puede tardar en responder al primer acceso.
+
 Aplicación web de una sola página (SPA) desarrollada con React, JSX, Vite y CSS puro. Permite organizar recursos de aprendizaje por etiquetas, consultar sus detalles, crear y editar enlaces, votar, comentar y eliminar recursos.
 
 Proyecto académico orientado a practicar componentes reutilizables, renderizado declarativo, gestión de estado con hooks e integración con una API REST.
